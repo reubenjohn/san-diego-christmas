@@ -1,0 +1,440 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//tripgraph//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:San Diego Dec 22 2026
+BEGIN:VEVENT
+UID:trip@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20270102
+SUMMARY:San Diego Christmas
+DESCRIPTION:Tue Dec 22 – Fri Jan 1\, 2027
+END:VEVENT
+BEGIN:VEVENT
+UID:1224-christmas-eve-four@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261225T033000Z
+DTEND:20261225T050000Z
+SUMMARY:Christmas Eve dinner at Lionfish
+LOCATION:Lionfish\, 435 Fifth Ave\, San Diego\, CA 92101
+DESCRIPTION:Leave by 6:30 PM\nDirections: https://www.google.com/maps/dir/
+ ?api=1&destination=32.71008%2C-117.15992\nBring: a warm layer\nHours: Open
+  5–9 PM on Christmas Eve: the regular menu plus a miso-glazed short rib\
+ , served Dec 24 and 25 only\nDress: Smart casual\nForecast as of Wed Dec 2
+ 3\, 8:05 AM: ☁ 67°/44° · 0% rain
+END:VEVENT
+BEGIN:VEVENT
+UID:1224-christmas-eve-four-leave@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261225T023000Z
+DTEND:20261225T030500Z
+SUMMARY:Leave by 6:30 PM · Christmas Eve dinner at Lionfish
+DESCRIPTION:Be there by 7:05 PM\nDirections: https://www.google.com/maps/d
+ ir/?api=1&destination=32.71008%2C-117.15992
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Leave by 6:30 PM · Christmas Eve dinner at Lionfish
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1225-christmas-mass-coronado@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261225T190000Z
+DTEND:20261225T200500Z
+SUMMARY:Christmas Day Mass · Sacred Heart Catholic Church
+LOCATION:Sacred Heart Catholic Church\, 655 C Ave\, Coronado\, CA 92118
+DESCRIPTION:Leave by 10:16 AM\nDirections: https://www.google.com/maps/dir
+ /?api=1&destination=32.68973%2C-117.17570\nBring: warm socks and gloves\; 
+ one dressy outfit\nForecast as of Wed Dec 23\, 8:05 AM: 🌤 63°/50° · 
+ 1% rain
+END:VEVENT
+BEGIN:VEVENT
+UID:1225-christmas-mass-coronado-leave@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261225T181600Z
+DTEND:20261225T184000Z
+SUMMARY:Leave by 10:16 AM · Christmas Day Mass · Sacred Heart Catholic C
+ hurch
+DESCRIPTION:Be there by 10:40 AM\nDirections: https://www.google.com/maps/
+ dir/?api=1&destination=32.68973%2C-117.17570
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Leave by 10:16 AM · Christmas Day Mass · Sacred Heart Cathol
+ ic Church
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1225-return-bikes@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261225T222000Z
+DTEND:20261225T223000Z
+SUMMARY:Return the surrey · Wheel Fun Rentals Coronado
+LOCATION:Wheel Fun Rentals\, 1019 C Ave\, Coronado\, CA 92118
+DESCRIPTION:Directions: https://www.google.com/maps/dir/?api=1&destination
+ =32.68476%2C-117.17875\nBring: warm socks and gloves\; one dressy outfit\n
+ The hour before skating: See the two-story tree in the Hotel del's Victori
+ an Lobby\, then follow the signed trees through the Garden Courtyard and t
+ he lawns. More than ten\, each with its story\, and mostly a slow stroll.\
+ nForecast as of Wed Dec 23\, 8:05 AM: 🌤 63°/50° · 1% rain
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Return the surrey · Wheel Fun Rentals Coronado
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1225-skating-by-sea@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261225T233000Z
+DTEND:20261226T010000Z
+SUMMARY:Skating by the Sea
+LOCATION:Hotel del Coronado\, 1500 Orange Ave\, Coronado\, CA 92118
+DESCRIPTION:Be there by 3:15 PM · Leave by 2:52 PM\nDirections: https://w
+ ww.google.com/maps/dir/?api=1&destination=32.68036%2C-117.17897\nParking: 
+ Self-park in the garage off R.H. Dana Place\, north side\nEntry: Check-in 
+ closes 3:50 PM\nBring: warm socks and gloves\; one dressy outfit\nGarage p
+ rice: $49 for the first 2 hours\, then $17 an hour\, $100 a day at most. C
+ learance 7 ft 2 in.\nForecast as of Wed Dec 23\, 8:23 AM: ☀ 63°/61° ·
+  1% rain
+END:VEVENT
+BEGIN:VEVENT
+UID:1225-skating-by-sea-leave@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261225T225200Z
+DTEND:20261225T231500Z
+SUMMARY:Leave by 2:52 PM · Skating by the Sea
+DESCRIPTION:Be there by 3:15 PM\nDirections: https://www.google.com/maps/d
+ ir/?api=1&destination=32.68036%2C-117.17897
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Leave by 2:52 PM · Skating by the Sea
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1226-california-wolf-center@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261226T224000Z
+DTEND:20261227T000000Z
+SUMMARY:California Wolf Center public tour
+LOCATION:California Wolf Center\, 470 K Q Ranch Rd\, Julian\, CA 92036
+DESCRIPTION:Leave by 1:10 PM\nDirections: https://www.google.com/maps/dir/
+ ?api=1&destination=33.03516%2C-116.55826\nMeet: At the sign at KQ Ranch Rd
+  & Tall Pine Rd\; wait for the escort\nEntry: No early entry\; late arriva
+ ls are turned away. Your own vehicle (no drop-offs\, nobody waits in a car
+ )\; no pets\, even in the car\; ADA parking on request at check-in\; the w
+ alk to the habitats is about a football field\nBring: closed-toe shoes\; w
+ ater\; warm layers\; sun protection\nSeeing them well: Bring binoculars an
+ d a camera: photos through the fence are fine\, and both viewing areas hav
+ e seats. Dress for the mountains: it is colder than the coast.\nForecast a
+ s of Wed Dec 23\, 8:17 AM: ☀ 51°/47° · 0% rain
+END:VEVENT
+BEGIN:VEVENT
+UID:1226-california-wolf-center-leave@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261226T211000Z
+DTEND:20261226T222000Z
+SUMMARY:Leave by 1:10 PM · California Wolf Center public tour
+DESCRIPTION:Be there by 2:20 PM\nDirections: https://www.google.com/maps/d
+ ir/?api=1&destination=33.03516%2C-116.55826
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Leave by 1:10 PM · California Wolf Center public tour
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1227-birch-aquarium-timed@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261227T210000Z
+DTEND:20261227T231500Z
+SUMMARY:Birch Aquarium
+LOCATION:Birch Aquarium\, 2300 Expedition Way\, La Jolla\, CA 92037
+DESCRIPTION:Leave by 12 PM\nDirections: https://www.google.com/maps/dir/?a
+ pi=1&destination=32.86590%2C-117.25063\nParking: 3 h free in the lot besid
+ e the aquarium\; overflow is the paid Theatre District garage\nEntry: Ente
+ r within 15 min of 1:00\nTalks to catch: 1:00 reptile meet and greet\, 2:4
+ 5 Open Ocean 101\, 3:15–3:30 little blue penguins\, then the car. This i
+ s Sunday's list and it can change: check the board as you go in.\nRoute: L
+ iving Seas first: the octopus\, then the steps facing the big kelp tank\, 
+ a good place to sit. Out to the tide pools and the ocean view\, on to the 
+ sharks and rays\, and finish with the seadragons and penguins for 3:15.\nF
+ orecast as of Wed Dec 23\, 8:05 AM: 🌤 72°/58° · 2% rain
+END:VEVENT
+BEGIN:VEVENT
+UID:1227-birch-aquarium-timed-leave@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261227T200000Z
+DTEND:20261227T202800Z
+SUMMARY:Leave by 12 PM · Birch Aquarium
+DESCRIPTION:Be there by 12:28 PM\nDirections: https://www.google.com/maps/
+ dir/?api=1&destination=32.86590%2C-117.25063
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Leave by 12 PM · Birch Aquarium
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1227-dune-part-three@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261228T032500Z
+DTEND:20261228T061500Z
+SUMMARY:Dune: Part Three · AMC Mission Valley 20
+LOCATION:AMC Mission Valley 20\, 1640 Camino del Rio N\, San Diego\, CA 92
+ 108
+DESCRIPTION:Be there by 7:20 PM · Leave by 6:51 PM\nDirections: https://w
+ ww.google.com/maps/dir/?api=1&destination=32.76756%2C-117.14832\nEntry: Th
+ is show starts on time with few trailers\nThe story so far: Part Two ended
+  with Paul beating the Emperor and killing Feyd-Rautha. To rewatch: both f
+ ilms are on HBO Max.\nForecast as of Wed Dec 23\, 8:05 AM: 🌤 72°/58° 
+ · 2% rain
+END:VEVENT
+BEGIN:VEVENT
+UID:1227-dune-part-three-leave@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261228T025100Z
+DTEND:20261228T030500Z
+SUMMARY:Leave by 6:51 PM · Dune: Part Three · AMC Mission Valley 20
+DESCRIPTION:Be there by 7:05 PM\nDirections: https://www.google.com/maps/d
+ ir/?api=1&destination=32.76756%2C-117.14832
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Leave by 6:51 PM · Dune: Part Three · AMC Mission Valley 20
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1228-check-hotel-hygge@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261228T230500Z
+DTEND:20261228T232000Z
+SUMMARY:Check in: Hotel Hygge
+LOCATION:Hotel Hygge\, 550 Avenue of the Flags\, Buellton\, CA 93427
+DESCRIPTION:Leave by 1:40 PM\nDirections: https://www.google.com/maps/dir/
+ ?api=1&destination=34.61693%2C-120.19176\nBring: a warm layer\; a rain jac
+ ket or umbrella\nGetting in: There is no front desk. The door code follows
+  on Monday\, once the room is ready. No link or no code? Call 805-350-7482
+ .\nParking: Free\, one standard-size car per room\, first come\, first ser
+ ved.
+END:VEVENT
+BEGIN:VEVENT
+UID:1228-check-hotel-hygge-leave@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261228T214000Z
+DTEND:20261228T224500Z
+SUMMARY:Leave by 1:40 PM · Check in: Hotel Hygge
+DESCRIPTION:Be there by 2:45 PM\nDirections: https://www.google.com/maps/d
+ ir/?api=1&destination=34.61693%2C-120.19176
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Leave by 1:40 PM · Check in: Hotel Hygge
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1229-check-out@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261229T171500Z
+DTEND:20261229T172500Z
+SUMMARY:Check out · Hotel Hygge
+LOCATION:Hotel Hygge\, 550 Avenue of the Flags\, Buellton\, CA 93427
+DESCRIPTION:Directions: https://www.google.com/maps/dir/?api=1&destination
+ =34.61693%2C-120.19176\nBring: a rain jacket or umbrella
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Check out · Hotel Hygge
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1229-drive-anaheim-check@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261230T025500Z
+DTEND:20261230T031000Z
+SUMMARY:Check in: Super 8 by Wyndham Anaheim/Disneyland Drive
+LOCATION:Super 8 by Wyndham Anaheim/Disneyland Drive\, 915 S Disneyland Dr
+ \, Anaheim\, CA 92802
+DESCRIPTION:Leave by 6:15 PM\nDirections: https://www.google.com/maps/dir/
+ ?api=1&destination=33.81963%2C-117.92324\nParking: One car\, under 7 ft: g
+ et the parking permit at the desk\nEntry: Check-in from 3 PM\; check-out b
+ y 11 AM Thu Dec 31. Hotel: 714-778-0350\nBring: a rain jacket or umbrella
+END:VEVENT
+BEGIN:VEVENT
+UID:1229-drive-anaheim-check-leave@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261230T021500Z
+DTEND:20261230T023500Z
+SUMMARY:Leave by 6:15 PM · Check in: Super 8 by Wyndham Anaheim/Disneylan
+ d Drive
+DESCRIPTION:Be there by 6:35 PM\nDirections: https://www.google.com/maps/d
+ ir/?api=1&destination=33.81963%2C-117.92324
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Leave by 6:15 PM · Check in: Super 8 by Wyndham Anaheim/Disne
+ yland Drive
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1230-disneyland-park@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261230T151000Z
+DTEND:20261230T160000Z
+SUMMARY:Disneyland Park + Multi Pass
+LOCATION:Disneyland Park\, 1313 Disneyland Dr\, Anaheim\, CA 92802
+DESCRIPTION:Leave by 6:25 AM\nDirections: https://www.google.com/maps/dir/
+ ?api=1&destination=33.81365%2C-117.91974\nEntry: Make the first Multi Pass
+  pick right after you scan in (not before)\nBring: comfortable walking sho
+ es\; a rain jacket or umbrella
+END:VEVENT
+BEGIN:VEVENT
+UID:1230-disneyland-park-leave@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261230T142500Z
+DTEND:20261230T145000Z
+SUMMARY:Leave by 6:25 AM · Disneyland Park + Multi Pass
+DESCRIPTION:Be there by 6:50 AM\nDirections: https://www.google.com/maps/d
+ ir/?api=1&destination=33.81365%2C-117.91974
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Leave by 6:25 AM · Disneyland Park + Multi Pass
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1231-check-out-super8@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261231T162500Z
+DTEND:20261231T163500Z
+SUMMARY:Check out of the Super 8 · Super 8 by Wyndham Anaheim/Disneyland 
+ Drive
+LOCATION:Super 8 by Wyndham Anaheim/Disneyland Drive\, 915 S Disneyland Dr
+ \, Anaheim\, CA 92802
+DESCRIPTION:Directions: https://www.google.com/maps/dir/?api=1&destination
+ =33.81963%2C-117.92324\nBring: a blanket for the fire\; a rain jacket or u
+ mbrella
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Check out of the Super 8 · Super 8 by Wyndham Anaheim/Disneyl
+ and Drive
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:due-1225-task-wolf-cancel-window@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261225T171500Z
+DTEND:20261225T173000Z
+SUMMARY:Due · Check the wolf-tour weather\; free cancel ends 2:40 PM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Due · Check the wolf-tour weather\; free cancel ends 2:40 PM
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:due-1227-task-hygge-register@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261227T170000Z
+DTEND:20261227T171500Z
+SUMMARY:Due · Register online for Hotel Hygge
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Due · Register online for Hotel Hygge
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:due-1228-task-super8-cancel@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261228T170000Z
+DTEND:20261228T171500Z
+SUMMARY:Due · Rain call before you leave: go\, or cancel the Super 8 by 4
+  PM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Due · Rain call before you leave: go\, or cancel the Super 8 
+ by 4 PM
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:due-1229-task-disneyland-night-before@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261229T170000Z
+DTEND:20261229T171500Z
+SUMMARY:Due · Check the app for tomorrow's hours\, closed rides and show 
+ times
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Due · Check the app for tomorrow's hours\, closed rides and s
+ how times
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:due-1231-task-indoor-plan@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261230T170000Z
+DTEND:20261230T171500Z
+SUMMARY:Due · Pick an indoor New Year's Eve plan that works with friends
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Due · Pick an indoor New Year's Eve plan that works with frie
+ nds
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:due-1231-task-oscars-hours@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261230T170000Z
+DTEND:20261230T171500Z
+SUMMARY:Due · Check Oscar's New Year's Eve hours
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Due · Check Oscar's New Year's Eve hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:due-1225-task-coastal-flood@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261225T171500Z
+DTEND:20261225T173000Z
+SUMMARY:Due · Check the coastal flood warning before Coronado
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Due · Check the coastal flood warning before Coronado
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:due-1227-task-rain-gear@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261227T170000Z
+DTEND:20261227T171500Z
+SUMMARY:Due · Pack rain jackets or ponchos and dry shoes
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Due · Pack rain jackets or ponchos and dry shoes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:due-1230-task-first-pick@san-diego-dec-22-2026
+DTSTAMP:20261225T171441Z
+DTSTART:20261230T151000Z
+DTEND:20261230T152500Z
+SUMMARY:Due · Book Space Mountain in the app as soon as you scan in
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Due · Book Space Mountain in the app as soon as you scan in
+END:VALARM
+END:VEVENT
+END:VCALENDAR

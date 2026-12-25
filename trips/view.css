@@ -1,0 +1,305 @@
+/* The one trip view (archive/design-structure-2026-12-15; design archive/design-structure-2026-12-15), written by render.plan(). */
+:root{--hdr:56px;--jh:46px;--ink:#1d1d1f;--mute:#6e6e73;--line:#e6e4df;--bg:#f7f5f1;--acc:#0b6e4f;--home:#0f8b8d;--far:#d9822b;--away:#7b5ea7;--travel:#8e8e93;--v2:#7b5ea7}
+*{box-sizing:border-box}html{scroll-padding-top:calc(var(--hdr) + var(--jh) + 6px)}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}a{color:#0a58b5}p{margin:0}h2,h3,h4,h5{margin:0}
+.chip,.np{padding:4px 10px;font-size:12.5px;font-weight:650;white-space:nowrap}.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#e7f2ec;color:var(--acc)}
+.chip i{width:7px;height:7px;border-radius:50%;background:currentColor}.chip.v2{background:#efe8f8;color:#5b3e8a}
+.pin{width:22px;height:22px;border-radius:11px;color:#fff;font:700 11px/18px sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 3px #0006}
+.home{--c:var(--home)}.far{--c:var(--far)}.away{--c:var(--away)}.travel{--c:var(--travel)}
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.alt div{background:#fff;border-radius:10px;padding:8px;font-size:12px}.alt b{display:block}.alt .pick{outline:2px solid var(--acc)}
+.src,.fact small{display:block;font-size:11.5px;color:var(--mute)}
+.badges{display:flex;gap:5px;flex-wrap:wrap}
+/* the white surface: each of these adds only its own layout */
+.box,.bi,.step,.ghost,.item .need,.bacts a.lk,.acts a.gmap,.ib,.ver>.dp,.pop,#found{background:#fff;border:1px solid var(--line);border-radius:12px}
+.b{display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:6px;background:#efede8;color:#3a3a3c}
+.b.ok{background:#e6f3ec;color:#0b6e4f}.b.crowd{background:#fdf0e1;color:#8a4b00}.b.bk{background:none;border:1px solid var(--line);color:var(--mute);font-weight:400}.b.new{background:var(--v2);color:#fff}
+.fact{display:flex;gap:6px;margin:5px 0;align-items:flex-start}
+.btn2{display:inline-block;margin-top:8px;border:1px solid var(--ink);border-radius:10px;padding:8px 12px;font-weight:600;font-size:13px;background:#fff;color:var(--ink);text-decoration:none}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px #0000000f,0 4px 14px #0000000f}
+.thumb[data-w]{max-width:960px}.thumb{position:relative;aspect-ratio:16/9;color:#fff;background:radial-gradient(circle at 70% 30%,#5a8fbf,#1d3a5c 60%,#0c1a2a)}
+.thumb img,.gp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.thumb img{z-index:1}.thumb::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0006,#0000 30%,#0000 45%,#000c)}
+.thumb>:not(img){position:absolute;z-index:2}.thumb>.poster{z-index:0}.poster{top:80px;left:14px;right:14px;font:900 30px/1 Georgia,serif;opacity:.9}
+.cred{top:10px;right:10px;max-width:45%;font-size:10px;background:#0006;padding:2px 6px;border-radius:5px;line-height:1.25}
+.hook{left:12px;bottom:12px;font-size:22px;font-weight:800;line-height:1.1;text-shadow:0 2px 10px #0009}
+.big{left:12px;top:46px;font-size:12px;font-weight:700;background:#ffd84d;color:var(--ink);padding:3px 8px;border-radius:6px;transform:rotate(-3deg)}
+.cb{padding:10px 12px 12px}.cb h3{font-size:15px}.why{font-size:13.5px;margin:4px 0 7px;padding-left:8px;border-left:3px solid #e8b04a}
+.react{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rb,.rc,.fa>.dh{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+.rb[data-verb=up][aria-pressed=true]{background:#ffe8ec;border-color:#f3a5b5;color:#b0173a}.rb[data-verb=maybe][aria-pressed=true]{background:#eef4fb;border-color:#9bb8d8;color:#1d3a5c}.rb[data-verb=down][aria-pressed=true],.rc[aria-pressed=true]{background:var(--ink);color:#fff}
+.chips{display:none;flex-wrap:wrap;gap:6px;margin-top:8px}.rc{border-style:dashed;padding:6px 10px}
+[data-slug]:has(.react [data-verb=down][aria-pressed=true]) .chips{display:flex}
+.noted{display:none;margin-top:8px;font-size:12.5px;background:#efe8f8;color:#4a2f78;border-radius:10px;padding:7px 10px}[data-slug]:has([aria-pressed=true]) .noted{display:block}
+.oc{padding:8px 10px;font-size:12.5px}.oc b{font-size:13px}
+.primary,.rsv{border-radius:12px;background:var(--acc);color:#fff;font-weight:700}.primary{flex:1;min-width:0;border:0;font-size:15px;padding:10px}.primary small{display:block;font-weight:500;font-size:11.5px;opacity:.85}
+/* C1: the primary follows the trip's stage (view.js): before, the plan's next step; during, Today's plan; after, How was it?; waiting taps (.due) win */
+.act:not([data-stage=during]) #today,.act:not([data-stage=after]) #after,.act:is([data-stage=during],[data-stage=after]) #go:not(.due),#go.due~.primary{display:none}a.primary{text-align:center;text-decoration:none}#today{max-width:260px}#today small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ghost{padding:10px;font-weight:600;font-size:13px;max-width:30%}
+.gone{display:none}
+#sheet,#okq{border:0;border-radius:16px 16px 0 0;margin:auto 0 0;width:100%;max-width:100%;padding:14px}:is(#sheet,#okq)::backdrop{background:#0006}#sheet textarea{width:100%;margin:8px 0;font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px}#sheet .react{justify-content:flex-end}
+.leg.chg{color:#5b3e8a}
+.out{font-size:12.5px}
+.pin.home{background:#fff;font-size:12px}.pin.hd{width:max-content;padding:0 6px 0 3px;color:var(--ink)}
+.dd{flex:none;width:44px;font-weight:600}
+.tg>h3,.tg>.dh,.fg{margin:14px 0 2px;font-size:12px;text-transform:uppercase;color:var(--mute)}.bi.done:not(.open){opacity:.75}.bi:is(.task,.done){display:flex;gap:8px;align-items:center}
+.pw{padding:1px 5px;margin-right:4px;border-radius:9px;background:var(--c);color:#fff;font:700 11px sans-serif}
+.wf{margin:10px 0}
+.tks{padding-left:18px}.tk{margin:6px 0}.tk.done{text-decoration:line-through}.tk small{display:block;color:var(--mute)}
+.bi{margin:6px 0;padding:8px 10px}.bi>.dh{display:flex;gap:8px;align-items:flex-start}
+.bt{flex:1;min-width:0}.tw{display:block;font-size:14px;margin-top:3px}@media screen{.door>.bt>.tw{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}.bt b,.bt small{display:block}.bt small{color:var(--mute);font-size:12px}.bt .badges{margin-top:4px}
+.bi.done .bk{display:none}.bi.done .bt b{color:var(--mute)}.fz{font-style:normal;font-size:.8em;color:var(--mute);margin-left:3px;cursor:pointer;opacity:.8}.fzn{font-size:13px;color:var(--mute)}
+.chk{margin-top:8px;font-size:13px;color:#6b4e00}.auth{margin-top:8px;padding:7px 9px;background:#e7f2ec;border-radius:8px}.fbk{margin-top:8px;padding:7px 9px;background:#fdf0e1;border-radius:8px;font-size:12.5px}
+.bi .react{align-items:center}.task:has(>.bgo){flex-wrap:wrap}.task:has(>.bgo)>.bt{flex:1 1 240px}.task>.bgo{flex:none}.bgo{text-align:center;text-decoration:none;padding:12px}
+.leaflet-tooltip.lt{font-size:11px;font-weight:600;padding:2px 6px}
+.rv small{display:block;color:var(--mute);font-size:12px;margin-top:2px}.diet{font-size:12.5px}.b:is(.pb,.diet-note,.best-light,.mark){background:#eef4fb;color:#1d3a5c}
+#toast{position:fixed;left:12px;right:12px;bottom:104px;z-index:40;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;font-size:13px}
+.hw{margin:4px 0 8px;padding-left:20px;font-size:13px}.hw li{margin:2px 0}
+/* Kit 1, the disclosure (render.disc): a button + its panel inside one container; view.js sets aria-expanded and .open */
+[hidden]{display:none!important}.dh{display:block;width:100%;text-align:left;border:0;background:none;padding:0}.dp{min-width:0}
+.q>.dh::after,.bi>.dh::after,.step .num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}.q>.dh::after,.bi>.dh::after{content:"▾";flex:none;background:#f0efe9;font-size:12px;transition:transform .2s}
+.open>.dh::after{transform:rotate(180deg)}
+.step.lit{outline:3px solid #f2b705;outline-offset:2px}.day.lit>.dayhead{background:#fff4c7}.pin.lit{transform:scale(1.3);box-shadow:0 0 0 3px #f2b705}.tip b{display:block}.tip span{display:block;max-width:260px;white-space:normal;font-weight:400}
+/* header: the whole trip, never changes; its actions are the phone's bottom bar */
+.top{position:sticky;top:0;z-index:50;height:var(--hdr);display:flex;align-items:center;gap:10px;padding:0 12px;background:#fff;border-bottom:1px solid var(--line)}
+.back{font-size:24px;line-height:1;text-decoration:none;color:var(--mute);padding:0 4px}
+h1{font-size:15px;margin:0;line-height:1.15;min-width:0;overflow:hidden;white-space:nowrap}.meta{display:none;color:var(--mute);font-size:13px;white-space:nowrap}
+.act{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:9px 12px 12px;display:flex;gap:8px}
+/* page grid: (rail) | content | map pane; a phone: map, then the sticky contents row, then the document */
+.page{display:grid;grid-template-columns:minmax(0,1fr)}
+.content{min-width:0;padding:0 14px 110px}.bro{min-width:0;padding:0 14px}
+.toc,.ibar{position:sticky;top:var(--hdr);z-index:40;height:var(--jh);background:var(--bg);align-items:center;padding:0 14px;border-bottom:1px solid var(--line)}.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}.toc .g{display:none}
+.toc a,.ibar a,.cal{border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}.toc a{flex:none;display:flex;align-items:center;gap:5px;font-size:13px;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.toc a.on{background:var(--ink);color:#fff;border-color:var(--ink)}.toc small{color:var(--mute)}.toc a.on small{color:#ccc}
+.toc i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c,#999)}
+.toc a.dy i{width:auto;height:auto;border-radius:0;background:none;font-style:normal;text-align:center}.toc a.dy small{display:none} /* a day's one icon (its emoji), its title in the rail only */
+.mappane{position:relative;z-index:0}#map{height:230px;background:#dfe7ea;isolation:isolate}
+.mhead{position:absolute;z-index:500;left:8px;top:8px;right:8px;display:flex;gap:8px;align-items:flex-start;pointer-events:none}.mhead>*{pointer-events:auto}
+.mlabel{background:#fff;border-radius:10px;padding:5px 10px;box-shadow:0 2px 10px #0002;font-size:12.5px;font-weight:600}
+.seg{display:flex;margin-left:auto;background:#fff;border-radius:10px;box-shadow:0 2px 10px #0002;overflow:hidden;flex:none}
+.seg button{border:0;background:none;padding:5px 9px;font-size:12.5px}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+/* sections: every one a titled container */
+.sec,.itin{margin-top:28px}.ov{margin-top:12px}.sec>h2,.itin>h2{font-size:20px}.sub{color:var(--mute);margin:2px 0 12px;font-size:14px}
+.ov h2.lead{font:700 25px/1.2 Georgia,serif;margin:14px 0 6px;text-wrap:balance}.ov>.badges{margin:8px 0 12px}
+.ask.done>:not(.aq){display:none}.ask.done:not([data-st])::after{content:"✓ Answered"}.ask.done::after{content:attr(data-st);font-size:12px;color:var(--mute)}
+.shp{font-size:13px;color:var(--mute);margin:2px 0 8px}.shp b{color:var(--ink);font-weight:600}.shp .hb{font-size:13.5px}.shp .dh::after{content:"\a0›"}.shp.open .dh::after{content:""}.shp p{margin:4px 0 0}
+.acc>div+div{border-top:1px solid var(--line)}.q>.dh{display:flex;align-items:center;gap:10px;padding:13px 16px;font-weight:600}.q .q{flex:1}
+.hint{font-weight:400;color:var(--mute);font-size:13px}.q.open{background:#fbfaf7}.q>.dp{padding:0 16px 14px;font-size:14px}.q ul{margin:0;padding-left:18px}.q li{margin:3px 0}
+/* a day: its own section; steps on a timeline, each a card that grows in place (kit 1) */
+.day{margin-top:18px}
+.dayhead{position:sticky;top:calc(var(--hdr) + var(--jh));z-index:30;background:var(--bg);padding:8px 0;font-size:16px;border-bottom:2px solid var(--c,var(--home))}
+.dayhead .t{font-weight:600}.day>.badges{margin:8px 0 4px}.dwhy{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.steps{position:relative;padding-left:30px}.steps::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;border-left:2px dotted #cfccc2}
+.step{position:relative;margin:8px 0;transition:box-shadow .2s;display:flex;align-items:flex-start;gap:2px 10px;padding:8px 12px;flex-wrap:wrap}.step .go b::after{content:"\a0›";color:var(--mute)}
+.step .tm{flex-basis:100%;font-size:12.5px;color:var(--mute);font-weight:600}.step .tm:empty{display:none}
+.step .num{position:absolute;left:-26px;top:10px;background:var(--c,var(--home));color:#fff;font-size:11.5px;font-weight:700;border:2px solid var(--bg)}
+.step .ti{flex:1;min-width:0}.step .ti .badges{margin-top:4px}
+.leg{margin:6px 0 6px -22px;font-size:12.5px;color:var(--mute)}
+.leg.long{color:#8a4b00;font-weight:600}
+.standby{border:1.5px dashed #9bb3c9;border-radius:12px;padding:8px 12px;background:#f2f6fa;font-size:13px;margin:8px 0 0 30px}.standby .go{display:flex;gap:8px;align-items:center}.standby b{flex:none;white-space:nowrap;font-size:12.5px;color:#355a80}
+.brief>.dh{display:inline}.brief>.dh i{font-style:normal;font-weight:600;color:#3b6ea5}.brief>.dh i::after{content:" ▸"}.brief.open>.dh i{display:none}.brief>.dp{display:inline}
+.chg1{margin-top:12px;font-size:13px}.chg1>.dh{font-weight:600;color:#0a58b5}.chg1>.dh::after{content:" ▾"}.chg1.open>.dh::after{content:" ▴"}
+/* ideas left out: a grid of cards */
+.ideas{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.ref{display:block;text-decoration:none;color:var(--ink);font-size:12.5px}
+/* Kit 2, the photo grid: 1 big + up to 4; a photo smaller than its cell is letterboxed (.sm), never stretched */
+.pg{position:relative;display:grid;grid-template-columns:2fr 1fr;gap:4px;border-radius:12px;overflow:hidden;background:#111}
+.pg img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;min-width:0}.pg img:first-child{grid-row:1/3}.pg img:nth-child(n+4){display:none}
+.pg.n2{grid-template-columns:1fr 1fr}.pg.n2 img:first-child{grid-row:auto}
+.pg.n1{display:block;text-align:center}.pg.n1 img{display:inline-block;width:auto;height:auto;max-width:100%;max-height:420px;vertical-align:top}
+.pg img.sm{object-fit:scale-down}
+.pg .all{position:absolute;right:8px;bottom:8px;background:#fff;border:1px solid var(--ink);border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:600}
+.cover[data-item]{cursor:zoom-in}
+/* Kit 3, the lightbox: full screen, the photo at its native size (never upscaled), n/N, caption + credit, arrows, Esc */
+#lb{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0c0c0c;color:#eee}#lb[open]{display:flex;flex-direction:column}#lb::backdrop{background:#000c}
+.lbh{display:flex;align-items:center;gap:10px;padding:12px 16px;font-size:14px}.lbh b{flex:1;min-width:0}#lbx{background:none;border:1px solid #666;color:#fff;border-radius:8px;padding:4px 12px}
+.lbs{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;min-height:0;padding:0 8px}
+#lbi{display:block;min-width:0;max-width:calc(100% - 112px);max-height:100%;object-fit:contain}
+.ar{background:#ffffff1f;border:0;color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px;flex:none}
+#lbc{text-align:center;font-size:13px;padding:10px 16px;color:#ccc}#lbr{display:flex;gap:6px;justify-content:center;overflow-x:auto;padding:0 12px 14px}
+#lbr img{width:64px;height:44px;object-fit:cover;border-radius:4px;opacity:.5;cursor:pointer;flex:none}#lbr img.on{opacity:1;outline:2px solid #fff}
+@media (min-width:600px){.step{flex-wrap:nowrap;padding:10px 12px;align-items:center}.now .step{min-height:62px}.step .tm{position:absolute;left:-112px;top:12px;width:56px;text-align:right}.steps{padding-left:112px}.steps::before{left:97px}
+ .pg{grid-template-columns:2fr 1fr 1fr}.pg img:nth-child(n+4){display:block}.pg img:nth-child(n+6){display:none}
+ .pg.n3{grid-template-columns:2fr 1fr}.pg.n4{grid-template-columns:2fr 1fr}.pg.n4 img:first-child{grid-row:1/4}
+ .meta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;font-size:12px;line-height:1.25;min-width:0}h1{font-size:17px;flex:none}.standby{margin-left:112px}.leg{margin-left:-24px}}
+/* >= 1100 px: content | sticky map pane; actions move into the header */
+@media (min-width:1100px){
+ .top{padding:0 20px;gap:14px}.act{position:static;margin-left:auto;padding:0;border:0;background:none;flex:none}.act .primary{padding:6px 14px;text-align:left;font-size:14px}.act .ghost{max-width:none;padding:8px 14px}
+ .page{grid-template-columns:minmax(560px,820px) minmax(0,1fr)}.cover{grid-column:1/-1}.toc,.bro,.content{grid-column:1}.toc{grid-row:2;padding:0 28px}.bro{grid-row:3;padding:0 28px}.content{grid-row:4;padding:0 28px 80px}
+ .mappane{grid-column:2;grid-row:2/5;position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));border-left:1px solid var(--line)}#map{height:100%}
+ .mhead{left:56px;top:12px;right:12px}.mlabel{font-size:14px;padding:7px 12px}.seg button{padding:7px 12px;font-size:13px}
+ .ideas{grid-template-columns:1fr 1fr}#toast{left:auto;right:20px;bottom:20px;max-width:420px}
+ #sheet,#okq{border-radius:16px;margin:auto;max-width:560px}}
+/* >= 1600 px: the contents become a left rail */
+@media (min-width:1600px){
+ html{scroll-padding-top:calc(var(--hdr) + 8px)}
+ .page{grid-template-columns:230px minmax(640px,900px) minmax(0,1fr)}
+ .toc,html.onitem .irail{grid-column:1;grid-row:2/4;align-self:start;display:block;position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));overflow:auto;padding:18px 10px 18px 20px;border:0;border-right:1px solid var(--line)}
+ .toc .g{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--c,var(--mute));margin:16px 10px 4px}.toc .g:first-child{margin-top:0}
+ .toc a{border:0;background:none;border-radius:8px;padding:6px 10px;font-size:14px;gap:8px}.toc a small{margin-left:auto}
+ .toc a.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px #00000014;font-weight:600}.toc a.on small{color:var(--mute)}.toc a.dy{flex-wrap:wrap;row-gap:0;padding:4px 10px}.toc a.dy i{width:20px}.toc a.dy small{display:block;flex-basis:100%;margin:0 0 0 28px;white-space:normal;font-size:12.5px;line-height:1.25} /* a day: icon, date, its short title under it */
+ .bro{grid-column:2;grid-row:2}.content{grid-column:2;grid-row:3}.mappane{grid-column:3;grid-row:2/4}.dayhead{top:var(--hdr)}}
+@media (min-width:2200px){.page{grid-template-columns:240px 1040px minmax(0,1fr)}}
+/* Round 2 (design-2.md): chapters, the cover slot (content: builder 2), the header calendar link, the hint line, the pin pulse */
+/* Brochure (design-2 §1): a full-bleed cover over the split (420 px phone, 38 vh desktop: at most ~40 % of his first screen), then the highlight cards */
+.cover{position:relative;height:420px;overflow:hidden;color:#fff;background:#14273c}.cover>img{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;height:100%;object-fit:cover}.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 10%,#0008 45%,#000d)}
+.cin{position:absolute;z-index:1;left:16px;right:16px;bottom:16px}.cin .kick{text-shadow:0 1px 6px #000c;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffd84d}.cin h2{font:800 34px/1.05 Georgia,serif;margin:6px 0}.dek{max-width:900px}
+.cover .badges{margin-top:10px}.b.pill{background:#ffffff26;color:#fff;border:1px solid #ffffff59;border-radius:99px;font-weight:500;backdrop-filter:blur(4px)}.cover>.cred{position:absolute;z-index:1}
+.hls{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;grid-auto-flow:dense}.hls>.card,.ideas>.card{width:100%;justify-self:center}.wide .thumb{aspect-ratio:21/9}
+.thumb .cnt,.door .thumb .cnt{position:absolute;z-index:4;right:0;bottom:0;min-width:44px;min-height:44px;padding:0 10px;border:0;background:none;font-size:11px;font-weight:600}.thumb .hook{right:76px}.thumb>span:empty,.item .thumb:not(.card>.thumb) .hook{display:none}
+.cb .badges{margin:6px 0 2px}.b.rt{background:#fff3cc;color:#6b4e00}
+.oa{margin:0 0 14px}.learn{background:#eef4fb;border-radius:10px;padding:8px 10px;font-size:13.5px;margin:8px 0}.learn b{color:#1d4f8a}.out{background:#f3f1ec;border-radius:10px;padding:7px 10px;margin:8px 0;color:var(--ink)}
+#lbv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:88px;min-height:56px;padding:0 18px;border-radius:14px;background:#e00;color:#fff;font:700 18px/56px sans-serif;text-align:center;text-decoration:none}.lbs{position:relative}
+.ruled{margin-top:18px}.ruled>.dh{font-weight:650;color:var(--mute)}.ruled>.dh::after{content:" ▾"}.ruled.open>.dh::after{content:" ▴"}.ruled .oc{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:6px 0;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:10px}.ruled .oc .rc{grid-row:1/3;grid-column:2;align-self:center}
+/* Needs you (design-2 §2): one row per decision only he can make; the ✓ chip is what agents do without an answer */
+.needs .box{border-left:4px solid #e8b04a}.need{padding:12px 16px}.need+.need{border-top:1px solid var(--line)}.aq{font-weight:650}.aq small{font-weight:400;color:var(--mute)}
+.ach{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;align-items:center}.need .rc,#okq .rc{border-style:solid;padding:6px 12px}.rc.def{background:#e7f2ec;border-color:#9cc9b2;color:var(--acc)}.need .ref{display:inline-block}.none{font-size:12.5px;color:var(--mute)}
+.need.src{margin:12px 0 0;padding:0;border:0;font-size:13px}
+.nn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:#fdecc8;color:#7a5200;font-size:13px;vertical-align:middle}
+.np{flex:none;border-radius:99px;background:#fdecc8;color:#7a5200;text-decoration:none}
+/* the version popover (design-2 §2): a kit 1 disclosure whose panel floats under the button */
+.ver{position:relative;flex:none}.ver>.dh .chip::after{content:"▾"}.ver>.dp b{display:block;margin-bottom:4px}.ver>.dp p{margin:4px 0}.k{color:var(--mute)}
+.ver>.dp,#found{position:absolute;top:calc(100% + 6px);z-index:60;max-height:70vh;overflow:auto}.ver>.dp{width:min(360px,90vw);box-shadow:0 8px 24px #0002;padding:12px 14px;font-size:13.5px;left:0}
+.day>.badges .b:nth-child(2){order:-1}.b.ev{background:none;color:var(--mute);font-weight:500;padding:2px 0}
+@media (min-width:1100px){.cover{height:38vh;min-height:360px}.cin{left:28px;bottom:28px}.cin h2{font-size:56px}.dek{font-size:17px}.hls{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+@media (max-width:599px){.np{display:none}.ver>.dp{position:fixed;left:8px;right:8px;top:calc(var(--hdr) - 4px);width:auto}}
+.chapter{margin:40px 0 0;padding-top:10px;border-top:2px solid var(--ink);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.pin.lit{animation:pulse 1s ease-in-out 2}@keyframes pulse{50%{box-shadow:0 0 0 8px #f2b70566}}
+@media (max-width:599px){h1{white-space:normal;font-size:14.5px}.q>.dh{flex-wrap:wrap}.q>.dh .q{flex:1 1 calc(100% - 40px)}.q>.dh .hint{order:3;flex-basis:100%}}
+/* header: the calendar file, one plain control (a one-item menu was one tap too many) */
+.cal{flex:none;display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 9px;border-radius:18px;font-size:13px;font-weight:600;white-space:nowrap}.cal span{display:none}
+#mapfold{display:none}.seg button:disabled{opacity:.45;cursor:default}
+@media (min-width:1250px){.cal span{display:inline}}
+/* phone and tablet (< 1100 px): the map is a strip pinned under the contents while the plan scrolls (Google Maps, Airbnb);
+   zero height in the flow, so folding it never moves the page; folded to a bar in More ideas and Book (view.js fit()) */
+@media (max-width:1099px){
+ body{--mv:180px}body.mapmin{--mv:40px}
+ .mappane{position:sticky;top:var(--cv);z-index:35;height:0}#map{height:180px;box-shadow:0 6px 14px #0000002e}
+ .content{padding-top:184px}.content .sec,.content .day{scroll-margin-top:var(--mv)}.content .step{scroll-margin-top:calc(var(--mv) + 64px)}.dayhead{top:calc(var(--cv) + var(--mv))}
+ #mapfold{display:block;flex:none;border:0;border-radius:10px;background:#fff;box-shadow:0 2px 10px #0002;padding:5px 10px;font-size:12.5px;font-weight:600}
+ .mapmin #map,.mapmin .seg{display:none}.mapmin .mhead{left:0;right:0;top:0;height:40px;padding:5px 8px;background:var(--bg);border-bottom:1px solid var(--line);align-items:center}
+ .mapmin .mlabel,.mapmin #mapfold{box-shadow:none;border:1px solid var(--line)}}
+/* < 1100 px: the header and contents row tuck away while he reads down and come back on the way up (view.js .hid);
+   the brochure and More ideas are one swipe row of compact cards (Airbnb), so the plan starts within ~3 screens */
+:root{--cv:calc(var(--hdr) + var(--jh))}@media (min-width:1100px){.content .step{scroll-margin-top:64px}} /* a step lands under its sticky day title */.sw{display:none}
+@media (max-width:1099px){
+ html{scroll-padding-top:calc(var(--cv) + 6px)}html.hid{--cv:0px}html.hid .top{top:calc(-2px - var(--hdr))}html.hid .toc{top:calc(-2px - var(--jh))} /* sticky offsets, not a transform: the action bar (fixed, inside the header) stays put */
+ .sw{display:inline;font-weight:600;color:var(--ink)}
+ .hls,.ideas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -14px;padding:2px 14px 10px;scroll-padding:0 14px;align-items:flex-start;scrollbar-width:none}
+ :is(.hls,.ideas)::-webkit-scrollbar{display:none}:is(.hls,.ideas)>.card{flex:0 0 min(84%,440px);scroll-snap-align:start}.hls .wide .thumb{aspect-ratio:16/9}
+ .thumb .hook{font-size:18px}}
+.cw{margin:6px 0}.cw>.dh i{font-style:normal;font-weight:600;font-size:12px;color:#3b6ea5}.cw>.dh i::after{content:" ▸"}.cw.open>.dh i{display:none}.cw>.dp{font-size:12.5px;color:var(--mute);padding:2px 0 0 14px}
+@media (max-width:1099px){.act .primary small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}} /* the action bar stays one line */
+/* only the current day's title stays pinned (view.js spy): a passed day's title never ghosts over the next day */
+.day.past>.dayhead{visibility:hidden}
+@media (max-width:1099px){.leaflet-control-zoom{display:none}} /* phone: pinch to zoom; the buttons covered pin labels in the strip */
+/* >= 1600 px (his 2560 desktop): reading text one step up */
+@media (min-width:1600px){body{font-size:16px}.why{font-size:14.5px}.sub,.dwhy,.q>.dp{font-size:15px}.leg,.step .tm,.oc,.noted,.out,.fbk,.diet{font-size:13.5px}.src,.fact small,.b{font-size:12.5px}.dayhead{font-size:17px}.cb h3{font-size:16px}}
+/* Kit 6, the door card (render.go): its one link stretches over the card, so a tap on the background opens the item page;
+   the card's own buttons and links sit above it (owner Dec 17: nothing expands in place) */
+.door{position:relative}.door .go{color:inherit;text-decoration:none}.door .go::after{content:"";position:absolute;inset:0;z-index:3}
+.door :is(button,a:not(.go),.chips,.noted){position:relative;z-index:4}.door:hover{border-color:#bfbcb2;box-shadow:0 4px 16px #0000001a}.door .go:focus-visible{outline:none}.door:has(.go:focus-visible){outline:3px solid #0a58b5;outline-offset:2px}
+.undo{display:none}.undo:has(>:not([hidden])){display:block}.need.door .aq::after{content:"\a0›";color:var(--mute)}.standby.door b::after{content:""}.standby .go span::after{content:"\a0›"}
+/* Kit 7, the item page (render.item): replaces the centre pane at #item/<key> (view.js route); the rail lists the trip's items */
+.ibar,.irail,.items{display:none}html.onitem :is(.cover,.toc,.bro,.content,.seg){display:none}html.onitem .items{display:block}html.onitem .ibar{display:flex}
+.items{grid-column:1;min-width:0;padding:0 14px 110px}.item{padding-top:14px}.item>h2{font:800 28px/1.15 Georgia,serif;margin:16px 0 8px}
+.item h3:not(.cb>h3),.area>h3{margin:26px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}.item .why{font-size:15px;margin:10px 0}.item .pg{grid-template-rows:120px 120px}
+.item .acts:empty,.bacts:empty{display:none}.bacts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.rsv{width:max-content;margin-top:6px;padding:0 16px;font-size:14px;text-decoration:none}.ti>.rsv{display:flex}.bkd .rsv{display:none}
+.bacts a,.rsv{min-height:44px;display:inline-flex;align-items:center}.bacts a.lk{padding:0 14px;font-size:14px;font-weight:600;text-decoration:none}.item .need{border-left:4px solid #e8b04a;margin:14px 0 0}.item>.badges{margin:6px 0}
+.info{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0;font-size:14px}.info dt{color:var(--mute)}.info dd{margin:0}.rx .react{margin-top:22px}
+.ibar{gap:8px}html.onitem.hid .ibar{top:0}
+.ibar a{font-weight:650;font-size:14px;padding:6px 10px;border-radius:99px}.ibar .ipos{flex:1;text-align:center;font-size:12.5px;color:var(--mute)}.ibar :is(.ip,.in){width:36px;text-align:center;padding:6px 0}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:32px 0 0;padding-top:14px;border-top:1px solid var(--line)}.pn a{text-decoration:none;font-weight:600;font-size:14px;max-width:48%}.pn .n{margin-left:auto;text-align:right}
+.irail a[href^="#item/"]{display:block;text-decoration:none;color:var(--ink);font-size:13.5px;padding:5px 10px;border-radius:8px;line-height:1.25}.irail small{display:block;color:var(--mute);font-size:11.5px}
+.irail a[aria-current=page]{background:#fff;box-shadow:0 1px 4px #00000014;font-weight:650}.irail .g{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px}
+@media (min-width:1100px){.items{grid-row:2;padding:0 28px 80px}.ibar{margin:0 -28px;padding:0 28px}.item .pg{grid-template-rows:170px 170px}.item>h2{font-size:38px}}
+@media (min-width:1600px){.items{grid-column:2}.item .pg{grid-template-rows:210px 210px}}
+/* phone: the item page full screen, its map under it (in the flow, not a strip over the reading) */
+@media (max-width:1099px){html.onitem .mappane{position:relative;height:auto;order:2;margin:0 14px 100px}html.onitem .items{order:1;padding-bottom:16px}html.onitem #mapfold{display:none}html.onitem #map{height:260px}.tip span{display:none}}
+.item .ref{display:inline-block;margin-top:16px;font-weight:650;font-size:15px;color:#0a58b5}
+/* kit 8, the item hero (render.hero): the Activities card's composed 16:9; a plan line keeps a small plain crop */
+.item .pg{margin:14px 0}
+.step .tn{width:64px;height:48px;object-fit:cover;border-radius:8px;margin-left:auto;flex:none}
+@media (max-width:600px){.step .tn{width:52px;height:40px}}
+/* the item page's back bar (owner Dec 17: pinned): inside .items, so it stays at the top of the centre pane while the item scrolls */
+.items>.ibar{margin-bottom:14px}@media (max-width:1099px){.items>.ibar{margin:0 -14px 14px}}
+/* The plan's overview (archive/design-glance-2026-12-17/design-2.md): a contents page, its chapters (band colour on the rule, nights away), one line a day */
+.glance{margin-top:18px}.glance .sub span{white-space:nowrap}.gl,.gm{--m:#b7791f}.gl{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 8px;background:var(--m)}
+.gch{display:flex;align-items:center;gap:10px;margin:18px 0 4px;color:var(--c)}.gch .gn{font:italic 16px/1 Georgia,serif;min-width:15px}.gch b{font:700 12px/1.2 system-ui;letter-spacing:.14em;text-transform:uppercase}.gch .gr{flex:1;border-top:1px solid;opacity:.35}.gch small{color:var(--mute);font-size:12.5px;white-space:nowrap}
+.gnt{font:600 11.5px/1 system-ui;color:#fff;background:var(--c);border-radius:99px;padding:4px 9px;white-space:nowrap}.gds{border-left:3px solid var(--c);border-radius:0 0 0 4px;padding-left:9px;margin-left:4px}
+a.gd{position:relative;display:grid;grid-template-columns:48px 1fr auto 64px 10px;align-items:center;gap:14px;padding:7px 8px 7px 4px;border-bottom:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;transition:background .15s}a.gd:last-child{border-bottom:0}
+a.gd:hover,a.gd:focus-visible{background:#fff;box-shadow:0 1px 4px #0001;outline:none}a.gd:hover .gti{color:var(--acc)}a.gd::after{content:"›";color:#aeaeb2;font-size:18px}
+.gt{text-align:center;font:700 10.5px/1 system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}.gt b{display:block;font:400 28px/1 Georgia,serif;color:var(--ink);letter-spacing:0;margin-bottom:3px}
+.gti{font:18.5px/1.25 Georgia,serif;text-wrap:balance}.gm{font-size:11.5px;font-weight:600;border-radius:99px;padding:2px 8px;white-space:nowrap;color:var(--m);background:color-mix(in srgb,var(--m) 12%,#fff)}.gm:empty{padding:0}.gm.you::before{content:"● "}
+.gp{position:relative;width:64px;height:48px;border-radius:8px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--c) 14%,#fff)}.gp img{border-radius:8px}.gp.travel{background:none;color:var(--travel);font-size:26px}
+@media (max-width:600px){.ov h2.lead{font-size:22px}.glance .sub{margin:2px 0 0}a.gd{grid-template-columns:38px 1fr 48px 8px;gap:10px;padding:3px 0;min-height:44px}.gt b{font-size:21px;margin-bottom:1px}.gti{font-size:15px;line-height:1.2}.gp{width:48px;height:36px;font-size:18px}.gds{padding-left:7px;margin-left:2px}
+ .gm:not(:empty){position:absolute;left:-5px;top:10px;width:7px;height:7px;padding:0;font-size:0;background:var(--m)}.gch{flex-wrap:wrap;gap:4px 8px;margin:12px 0 2px}.gch .gr{display:none}.gch small{margin-left:auto;font-size:11.5px}.gm:empty{display:none}}
+/* Google Maps hand-off (view.js maps): quiet links; on an item page a row under its badges, on a phone the bottom bar beside the primary */
+a.gmap{font-weight:600;text-decoration:none}.leg a.gmap{margin-left:8px;white-space:nowrap}
+.droute{margin:2px 0 8px;font-size:13px}.sethome{border:0;background:none;padding:0;color:#0a58b5;font-weight:600}
+.item .acts{display:flex;gap:8px;margin:10px 0 4px}.acts a.gmap{padding:8px 14px;font-size:14px;text-align:center}
+@media (max-width:1099px){html.onitem #concern{display:none}html.onitem .act{padding-left:calc(46% + 8px)}html.onitem .item .acts{position:fixed;left:12px;bottom:12px;width:calc(46% - 12px);z-index:51;margin:0;gap:6px}.acts a.gmap{flex:1;padding:6px 4px;font-size:12.5px;line-height:1.2;display:flex;flex-direction:column;justify-content:center}}
+/* Kit 9, the popover (view.js): a badge that does something keeps its look and gains a dotted underline; the popover is one for the page.
+   A drive or walk line is its Maps link edge to edge (its ↗ Directions stretched over the row). */
+button.b{margin:0;border:0}.b.tap,a.to{color:inherit;text-decoration:underline dotted 1.5px;text-underline-offset:3px}.b.tap:hover,a.to:hover{text-decoration-style:solid}
+.pop{position:fixed;z-index:60;width:min(320px,calc(100vw - 16px));color:var(--ink);box-shadow:0 8px 28px #0003;padding:10px 12px;font:400 13.5px/1.4 system-ui,sans-serif;letter-spacing:normal;text-transform:none;text-shadow:none;text-align:left;white-space:normal}
+.pop>b:first-child{display:block;margin-bottom:4px}.pop p{margin:4px 0}.pop small{display:block;color:var(--mute);font-size:12px;margin:2px 0 6px}.pop a.to{display:block;margin-top:8px;font-weight:600;color:var(--acc);text-decoration:none}
+.leg{position:relative}.leg a.gmap::after{content:"";position:absolute;inset:0}
+button.b.tap,a.b.to,.b.rte{position:relative}:is(button.b.tap,a.b.to)::before,.b.rte a.gmap::after{content:"";position:absolute;inset:-6px -3px}a.to:not(.pop a)::after{content:"\a0›"}.b.rte{text-decoration:underline dotted 1.5px;text-underline-offset:3px}.b.rte::after{content:"\00a0↗"}
+/* D36: plan checks beside a step or a day's drive (.fz, D35's ⏱ weight; ⚠️ when a booking would be missed) and the trip's
+   mix under the overview: one quiet row, each figure with what it is for, never a score. */
+.door .fz{position:relative;z-index:4}.day>.badges>.fz{order:-1;align-self:center;margin-right:-2px;opacity:1}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 20px;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.kpis dt{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--mute)}.kpis dd{margin:2px 0 0;font-size:13.5px;font-weight:600}
+.kpis .kw{font-size:12px;font-weight:400;color:var(--mute)}.kpis i{font-style:normal;font-weight:400;margin-left:5px;color:var(--mute)}.kpis .km{color:var(--acc)}
+/* Catalog and index (D38): the trip view's kit; on a phone one vertical list (90+ places, not a swipe row) under the folded map bar; search in the header; filter chips */
+.find{position:relative;flex:0 1 300px;min-width:40px;margin-left:auto}#find{width:100%;font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#f7f5f1}
+#found{right:0;width:min(440px,calc(100vw - 16px));box-shadow:0 8px 28px #0003;padding:8px}
+#found ol{list-style:none;padding:0}
+.hit{display:block;padding:6px;color:inherit;text-decoration:none}.hit:hover,.hit.on{background:#eef4fb}.hit b{display:block}
+@media (max-width:599px){.top{gap:6px}.top h1{flex:1 0 92px}.ver{flex:0 1 auto;min-width:0;overflow:hidden}.ver .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:4px 6px;font-size:11.5px}.ver .chip i{display:none}#found{position:fixed;left:8px;right:8px;top:calc(var(--hdr) + 4px);width:auto}}
+@media (max-width:1599px){.find{flex:0 0 36px}.find:focus-within{position:absolute;left:8px;right:8px;max-width:440px;z-index:61}#find:not(:focus){padding:6px 0 6px 9px}} /* an icon until he taps it; then the header's width */
+.fl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 16px}.fl .rc,.fa>.dh{border-style:solid;padding:6px 12px}
+.fa{flex-basis:100%}.fa>.dh::after{content:" ▾"}.fa.open>.dh::after{content:" ▴"}.fa>.dp{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media (max-width:1099px){:is(.cat,.ix) .ideas{display:grid;margin:0;padding:0;overflow:visible}.cat .content{padding-top:48px}.ix .content{padding-top:12px}}
+@media (min-width:1100px){.ix .page{grid-template-columns:minmax(0,1400px)}.ix .ideas{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start}}
+@media (min-width:1100px){.cat .page{grid-template-rows:auto auto auto 1fr}}@media (min-width:1600px){.cat .page{grid-template-rows:auto auto 1fr}} /* a short catalog: the slack the map's full height leaves goes under the cards */
+.fa>.dh{width:auto;display:inline-flex}.fl .fc[aria-pressed=true]::after{content:" ✕"}.fl .fx{background:var(--ink);color:#fff;border-color:var(--ink)} /* an active filter, ✕ clears it */
+/* N7 Where you'll eat (render.area): a row per area of idea cards that scrolls sideways at every width; its name in the item page's small heading */
+.row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:2px 0 10px;align-items:flex-start}.row>.card{flex:0 0 min(84%,320px);scroll-snap-align:start}.row .hook{font-size:18px}.od{font-size:12.5px;margin:4px 0 0}
+/* R6 P4 the shared PDF (tools/pdf.sh): the trip view on paper. Cover and plan, then a page per day with each item page under its step (item.js); no map, chrome, reactions or ideas */
+/* N6 "guide": the item page by schema group (render.sheet). Summary: icon rows (the icon a button when it has a source), a
+2×2 grid of the first four on a wide screen, under the card's hero (render.hero); the plan as timed steps; Good to know as label/value
+rows with ✓/⚠; the planner's folds (Sources, Planning notes) never print */
+.item>.kick{margin:10px 0 0;font-size:12.5px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}.item>.kick+h2{margin-top:4px}
+.sum{display:grid;gap:14px;margin:12px 0 4px}:is(.rows,.tl){list-style:none;margin:0;padding:0}.rows{display:grid;gap:2px}.rows li{display:block;position:relative;min-height:32px;padding:7px 0 7px 54px;border-bottom:1px solid var(--line);font-size:15px}
+.rows .lb{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.rows li small:not(.lb){color:var(--mute)}
+:is(.ib,.ci){display:inline-flex;align-items:center;justify-content:center;font-style:normal;padding:0}:is(.ib,.ci):focus-visible{outline:2px solid #0a58b5}
+.ib{position:absolute;left:0;top:4px;width:44px;height:44px;font-size:19px}
+.item>.thumb{border-radius:14px;overflow:hidden;margin:4px 0 12px;cursor:zoom-in}
+.tl{padding-left:4px;border-left:2px solid var(--line)}.tl li{display:flex;gap:12px;padding:5px 0 5px 12px;font-size:14.5px;position:relative}.tl li.k{font-weight:650}
+.tl li::before{content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}.tl li.k::before{background:var(--ink);border-color:var(--ink)}.tl time{flex:none;width:5.5em;color:var(--mute);font-variant-numeric:tabular-nums}
+.gk{margin:0;font-size:14.5px;display:grid;grid-template-columns:7.5em 1fr;column-gap:10px}.gk>*{padding:6px 0;border-bottom:1px solid var(--line)}.gk dt{color:var(--mute);font-size:13px}.gk dt:empty{display:none}.gk dt:empty+dd{grid-column:1/-1}.gk dd{margin:0}
+.ci{min-width:30px;min-height:30px;border:0;background:none;color:#1a7f37;font-size:14px;vertical-align:middle}.ci[data-s*="Likely"]{color:var(--mute)}.ci[data-s*="Unsure"]{color:#a4560a}
+.fold{margin:14px 0 0;border:1px solid var(--line);border-radius:12px;background:#fbfaf6}.fold>.dh{min-height:44px;display:flex;align-items:center;padding:0 14px;color:var(--mute)}.fold>.dp{margin:0 14px 12px}.fold .src{font-size:13px}
+@media (min-width:1100px){.sum .rows{grid-template-columns:1fr 1fr;column-gap:22px}.sum .rows li.w,.sum .rows li:nth-child(n+5){grid-column:1/-1}}
+
+@media print{@page{size:letter;margin:11mm 11mm 12mm;@bottom-right{content:counter(page) " / " counter(pages);font:9px sans-serif;color:#888}}html,body{background:#fff}
+header.top,.toc,.scr,.bacts,.rsv,.copy,.draft,.bgo,.mappane,.irail,.items,.act,dialog,#needs,#connections,#faq,#ideas,#eats,#brochure,.rx,.rb,.rc,.acts,.pg,.np,.brief>.dh i,.step .go b::after,.go::after,a.gd::after,.sethome,#tasks .dp,.b.new{display:none!important}
+.page,.content{display:block;padding:0}.chapter{margin:8px 0 0;padding-top:4px}.pc{display:flex;flex-wrap:wrap;gap:2px 14px;margin:6px 0;font-size:11.5px;font-weight:600}.pc::before{content:"Contents"}.pc .pno{min-width:0}.pc a,.up{color:var(--acc);text-decoration:none}.pno{display:inline-block;min-width:3.4em;margin-left:auto;padding-left:4px;text-align:right;color:var(--mute);font:400 10px sans-serif}.up{float:right;clear:right;font:400 10px sans-serif}.gch{margin:6px 0 0}a.gd{grid-template-columns:62px 1fr 3.4em;gap:8px}.gt{display:flex;justify-content:flex-end;align-items:baseline;gap:4px}.dayhead,.badges,.dwhy{break-inside:avoid}.dayhead{display:flow-root}.cover{height:232px;border-radius:12px;margin-bottom:18px}.dp[hidden]{display:block!important}.brief>.dp[hidden]{display:inline!important}
+.dayhead{position:static;background:none;font-size:21px;padding:0 0 6px}.chapter:has(+#brochure){display:none}.itin>h2,.itin>h2+p,.bi>.dh::after{display:none!important}section.day{margin-top:14px}.step,.leg,.standby,.fact,.bi,a.gd{break-inside:avoid}:is(h2,h3,h5,.dayhead){break-after:avoid}
+.steps{padding-left:0}.steps::before,.step .num{display:none}.step{display:block;margin:0 0 4px;padding:4px 8px 4px 72px;border-radius:8px;font-size:12px}.step .tm{left:8px;top:4px;width:60px;text-align:left;font-size:11px}.steps>.leg{margin:0 0 4px 72px;font-size:11px;break-after:avoid}
+.gd{min-height:0!important;padding:1px 8px!important}.gd .gp,.gd img,.gm{display:none!important}.gt b{font-size:15px!important}.gti{font-size:13px!important}.gc{margin:6px 0!important}
+section.day>.badges>a.src,.ov .badges{display:none!important}.dwhy{font-size:12px;margin:2px 0 6px}
+.step .ti .badges{margin:0 0 0 6px}.step .ti .badges>:not([class*=" by-"]){display:none}.part{margin:1px 0 0;font-size:11px}.warn{margin:2px 0 0;font-size:11px;font-weight:600;color:#7a3e00}.rows.prt{display:flex;flex-wrap:wrap;column-gap:16px}.rows.prt li{padding:1px 0 1px 18px;min-height:0;border:0;font-size:11px}
+.rows.prt .lb{display:inline;font-size:9.5px}.rows.prt li small:not(.lb),.step .tn,.dwhy .dp,.dwhy i{display:none!important}.rows.prt .ib{position:absolute;top:1px;width:auto;height:auto;border:0;background:none;font-size:11px}
+.b.tap,a.to{text-decoration:none!important}.step>.rows.prt li:first-child{display:none}#tasks :is(.tg,.tg>.dp){display:grid!important;grid-template-columns:1fr 1fr;gap:0 8px;align-items:start}#tasks .tg>:is(h3,.dh,.dp){grid-column:1/-1}.chapter,section.day>:is(.badges,.dwhy){break-after:avoid}#tasks .bi{margin:0 0 6px;padding:5px 9px}.bkt{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0 10px}.bkt :is(th,td){text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}#plan>h3.prt{margin:14px 0 2px;font-size:13px}}
+.sync{margin:14px 0 0;font-size:13px;color:#6b4e00;background:#fff4d6;border-radius:10px;padding:10px 12px}
+[data-item].bkd .b[class*=" by-"]{display:none}.draft{display:block;margin-top:4px;white-space:pre-line;overflow-wrap:anywhere}.bi:has(.said){flex-wrap:wrap}.said{flex-basis:100%;margin-top:0}.said .rc{min-height:44px;border-style:solid}.said [aria-pressed=true]{background:#e7f2ec;border-color:#9cc9b2;color:var(--acc)}button.copy{min-height:44px;background:none;border:0;padding:0;color:var(--acc);font-weight:600;font-size:14px}
+.nx,.till{display:none}.now{margin:14px 0 0}.now h2{font-size:18px;margin:0 0 6px}.now h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:14px 0 4px}.now .nx,.now .badges+h3+.steps .till{display:inline}.now small.nx{display:block;color:var(--mute);font-size:13px;margin-top:4px}.now :is(h3:has(+.steps:empty),.lt:has(.steps:empty)),.now :is(a:empty,.new){display:none}.now .standby{flex:0 0 100%;margin:6px 0 0;padding:12px}.now .leg{min-height:44px;margin:0;display:flow-root;padding-top:6px}.now small .src{display:block;width:max-content;padding:13px 0}.now :is(.dh,.nl){padding:12px 0;font-size:14px;line-height:20px;font-weight:600;color:var(--acc);text-decoration:none}.nl{display:block}@media screen{.page:has(.now:not([hidden]))>.cover{display:none}}@media print{.now{display:none}}
+.wx,.pk{list-style:none}.wx{columns:2 180px;column-gap:24px}.wx li,.pk li{padding:3px 0;break-inside:avoid}.wx li>a:first-child{color:inherit;text-decoration:none}.wx b{display:inline-block;min-width:3.2em}.wx small,.pk small{color:var(--mute)}.wx .to{font-size:.85em;white-space:nowrap}
+/* an item with no place on the map has no map pane; an open meal slot says so */
+html.onitem:has(.item:not([hidden],[data-ll^="["])) .mappane{display:none}html.onitem:has(.item[data-open]:not([hidden])) .act{padding-left:14px}.item[data-open] .sum::after{content:"No place picked yet.";grid-column:1/-1;color:var(--mute);font-weight:600}
+@media screen{.tg>.dh::after{content:" ▾"}} /* never on paper */
+@media screen and (min-height:1000px){#tasks{padding-bottom:calc(100vh - 300px)}} /* a tall screen can still bring each task group under the reading line (the contents follow it) */
+#connections h3{margin:18px 0 2px;font-size:16px}#connections h3 small{font-weight:400;font-size:13px;color:var(--mute)}#connections p{margin:2px 0}
+
+/* The public copy (tools/public.py): read only. */
+:is(.react, .chips, .noted, .rx, .ver, .wf, .sethome, .back, .np, #go, #concern, #after, #connections, #unok, .toc a[href="#connections"], #ideas > .sub, #tasks > .scr, [data-verb], [data-anchor]) { display: none !important; }
